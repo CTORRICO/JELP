@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro de usuario</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-image: url("https://i.pinimg.com/736x/ed/73/9f/ed739fd9d1b3d856cdf1be6b49dfec50.jpg");
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .contenedor-registro {
+      background-color: #243b21;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px #ffffff30;
+      width: 400px;
+      color: #fff;
+    }
+
+    .contenedor-registro h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-family: 'Century Gothic', sans-serif;
+    }
+
+    .grupo-formulario {
+      margin-bottom: 15px;
+      
+    }
+
+    .grupo-formulario label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+
+    .grupo-formulario input {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .boton-registrar {
+      width: 100%;
+      background-color: white;
+      color: black;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .boton-registrar:hover {
+      background-color: #ddd;
+    }
+
+    .mensaje {
+      margin-top: 20px;
+      text-align: center;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+   <form action ="guardar.php" method = "post" > 
+  <div class="contenedor-registro">
+    <h2>Crear cuenta</h2>
+
+    <div class="grupo-formulario">
+      <label for="nombre">Nombre</label>
+      <input type="text" name="nombre">
+    </div>
+
+    <div class="grupo-formulario">
+      <label for="apellidoPaterno">Apellido paterno</label>
+      <input type="text" name="apellidoPaterno">
+    </div>
+
+    <div class="grupo-formulario">
+      <label for="apellidoMaterno">Apellido materno</label>
+      <input type="text" name="apellidoMaterno">
+    </div>
+
+    <div class="grupo-formulario">
+      <label for="CI">CI</label>
+      <input type="CI" name="CI">
+    </div>
+
+    <div class="grupo-formulario">
+      <label for="celular">Número de celular</label>
+      <input type="tel" name="celular">
+    </div>
+
+    <div class="grupo-formulario">
+      <label for="contrasena">Contraseña</label>
+      <input type="password" name="contrasena">
+    </div>
+    <div class="grupo-formulario">
+      <label for="fechadenacimiento">fecha de nacimiento</label>
+      <input type="fechadenacimiento" name="fechadenacimiento">
+    </div>
+    <div class="grupo-formulario">
+      <label for="direccion">direccion</label>
+      <input type="direccion" name="direccion">
+    </div>
+    <div class="grupo-formulario">
+      <label for="RUDE">RUDE</label>
+      <input type="RUDE" name="RUDE">
+    </div>
+
+
+    <button class="boton-registrar" id="botonRegistrar">Registrarse</button>
+    <div class="mensaje" id="mensaje"></div>
+  </div>
+       </form>
+<script>
+        $("form").validate({
+          rules:{
+            nombre:{
+              required: true,
+              minlength:3,
+              maxlength:20
+            },
+            apellidoPaterno:{
+              required:true,
+              minlength:2,
+              maxlength:22
+            },
+             apellidoMaterno:{
+              required:true,
+              minlength:3,
+              maxlength:23
+            },
+             CI:{
+              required:true,
+              minlength:2,
+              maxlength:20
+            },
+             celular:{
+              required:true,
+              minlength:6,
+              maxlength:8
+            },
+             Contrasena:{
+              required:true,
+              minlength:2,
+              maxlength:20
+            },
+             fechadenacimiento:{
+              required:true,
+              minlength:2,
+              maxlength:20
+            },
+             direccion:{
+              required:true,
+              minlength:2,
+              maxlength:30
+            },
+             RUDE:{
+              required:true,
+              minlength:2,
+              maxlength:35
+            }
+          },
+        messages:{
+            nombre:{
+              required:"Este campo tiene que ser llenado",
+              minlength:"El minimo de letras es 3",
+              maxlength:"El maximo de letras es 20"
+            },
+            apellidoPaterno:{
+              required:"Este campo tiene que ser llenado",
+              minlength:"El minimo de letras es 2",
+              maxlength:"El maximo de letras es 22"
+            },
+            apellidoMaterno:{
+              required:"Este campo tiene que ser llenado",
+              minlength:"El minimo de letras es 3",
+              maxlength:"El maximo de letras es 23"
+            },
+            CI:{
+              required:"Este campo tiene que ser llenado",
+              minlength:"El minimo de letras es 2",
+              maxlength:"El maximo de letras es 20"
+            },
+            celular:{
+              required:"Este campo tiene que ser llenado",
+              minlength:"El minimo de letras es 6",
+              maxlength:"El maximo de letras es 8"
+            },
+            fechadenacimiento:{
+              required:"Este campo tiene que ser llenado",
+              minlength:"El minimo de letras es 2",
+              maxlength:"El maximo de letras es 20"
+            },
+            direccion:{
+              required:"Este campo tiene que ser llenado",
+              minlength:"El minimo de letras es 2",
+              maxlength:"El maximo de letras es 30"
+            },
+            RUDE:{
+              required:"Este campo tiene que ser llenado",
+              minlength:"El minimo de letras es 2",
+              maxlength:"El maximo de letras es 35"
+            }
+          },
+    })
+       
+      </script> 
+</body>
+</html>

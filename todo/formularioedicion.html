@@ -1,0 +1,39 @@
+mal
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form  action="actualizar.php" method="POST">
+
+    <label for="">Nombre:</label>
+    <input type="text" name="nombre" value= '<?=$nombre?>'>
+
+    <label for="">apellidoPaterno:</label>
+    <input type="text" name="apellidoPaterno" value= '<?=$apellidoPaterno?>'>
+
+     <label for="">apellidoMaterno:</label>
+    <input type="text" name="apellidoMaterno" value= ' <?=$apellidoMaterno?'>
+
+     <label for="">CI:</label>
+    <input type="text" name="CI" value= ' <?=$CI?'>
+
+     <label for="">Numerodecelular:</label>
+    <input type="text" name="Celular" value= ' <?=$Numerodecelular'>
+
+     <label for="">Contraseña</label>
+    <input type="text" name="Contraseña" value= ' <?=$contraseña?'>
+
+     <label for="">direccion:</label>
+    <input type="text" name="direccion" value= ' <?=$direccion?'>
+
+    <label for="">fechadenacimiento:</label>                                                                                                                                                                                                                           
+    <input type="date" name="fechadenacimiento" value= ' <?=$fechadenacimiento'>
+    <input type="submit" value="Editar">
+
+</body>
+</html>
